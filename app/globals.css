@@ -1,38 +1,39 @@
 :root {
-  --bg:#f8fafc;
-  --card:#ffffff;
-  --text:#0f172a;
-  --muted:#64748b;
-  --border:#e2e8f0;
+  /* ポップで明るいカラー設定 */
+  --bg: #f7fbf4;        /* ごく淡い若草まじりの白 */
+  --card: #ffffff;
+  --text: #203126;      /* 深い緑寄りの黒 */
+  --muted: #6b7d71;
+  --border: #bfd8c6;    /* やさしい緑グレー */
 
-  --primary:#03a1c5; 
-  --primaryText:#ffffff;
+  --primary: #1f6f50;   /* 主役の深緑 */
+  --primaryText: #ffffff;
+  --secondary: #e63946; /* ロゴの「赤」 */
+  --accent: #ffb703;    /* ロゴの「黄色」 */
 
-  --danger:#ef4444;
+  --danger: #e63946;    /* 赤 */
+  --success: #39a96b;   /* 明るめの緑で正解感 */
 
-  --radius:14px;
-  --shadow: 0 8px 24px rgba(0,0,0,0.06);
+  --radius: 20px; /* 角を丸めてポップに */
+  --shadow: 0 10px 25px -5px rgba(31, 111, 80, 0.12), 0 8px 10px -6px rgba(31, 111, 80, 0.10);
 }
 
+/* ダークモード設定（ポップさを維持するため少し明るめに） */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #000000;
-    --foreground: #ededed;
+    --bg: #0f1a16;
+    --card: #1b2a24;
+    --text: #eef6f0;
+    --muted: #a7b8ad;
+    --border: #355446;
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.32);
   }
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@keyframes press {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.95); }
+  100% { transform: scale(1); }
 }
 
 * {
@@ -41,125 +42,1013 @@ body {
   margin: 0;
 }
 
+html, body {
+  height: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+    background-color: #f6f8ef;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(120, 138, 94, 0.06) 0px,
+      rgba(120, 138, 94, 0.06) 2px,
+      transparent 2px,
+      transparent 12px
+    );
+  font-family: 'Hiragino Kaku Gothic ProN', 'ヒラギノ角ゴ ProN W3', sans-serif;
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px 80px;
+}
+
+/* タイトル周り */
+.appTitle {
+  font-family: 'M PLUS Rounded 1c', sans-serif; /* 丸文字フォント */
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  /* 少しだけ立体感を持たせる */
+  text-shadow: 1px 1px 0px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+/* 「ワ」をかるたの札にする */
+.logo-card {
+  background-color: #fff;  /* 札の白 */
+  color: #e63946;          /* 札の中の文字色（赤系） */
+  padding: 0px 8px;
+  border-radius: 4px;      /* 角丸 */
+  display: inline-block;
+  transform: rotate(-5deg); /* 少し傾けて「遊び」を出す */
+  box-shadow: 2px 2px 0px rgba(0,0,0,0.2); /* 軽い影 */
+  margin-right: 4px;
+}
+
+/* 「！」を強調する */
+.logo-exclamation {
+  color: #ffb703; /* ひらめきの黄色 */
+  font-size: 1.2em;
+  font-style: italic;
+  margin-left: 2px;
+  filter: drop-shadow(1px 1px 0px rgba(0,0,0,0.2));
+}
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease;
+}
+
+/* 札を並べるグリッド（スマホ3列固定） */
+.karutaGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+@media (min-width: 640px) {
+  .karutaGrid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
   }
 }
 
-html, body{
-  height:100%;
-}
-
-body{
-  margin:0;
-  color:var(--text);
-  background:var(--bg);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;
-}
-
-a{ color:inherit; text-decoration:none; }
-
-.container{
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 28px 16px 60px;
-}
-
-.appTitle{
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: 0.2px;
-}
-
-.card{
+/* かるたの札 */
+.karutaCard {
+  aspect-ratio: 3 / 4;
   background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-
-.section{
-  padding: 16px;
-  margin-top: 18px;
-}
-
-.hr{
-  border: 0;
-  border-top: 1px solid var(--border);
-  margin: 18px 0;
-}
-
-.h1{
-  font-size: 28px;
-  margin: 0;
-}
-
-.h2{
-  font-size: 16px;
-  margin: 0 0 10px 0;
-}
-
-.muted{
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.input, .textarea{
-  width: 100%;
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
   border-radius: 12px;
-  padding: 10px 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  cursor: pointer;
+}
+
+/* ホバー：ピョコッと浮き上がり、境界線が強調される */
+.karutaCard:hover {
+  transform: translateY(-4px) rotate(1deg);
+  box-shadow: 0 12px 20px rgba(31, 111, 80, 0.15);
+  border-color: var(--secondary);
+}
+
+/* クリックした瞬間：グッと押し込まれる感触 */
+.karutaCard:active {
+  transform: translateY(-2px) scale(0.98);
+  box-shadow: 0 2px 0 var(--border);
+  transition: all 0.1s;
+}
+
+.karutaCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.karutaCard:hover img {
+  transform: scale(1.05);
+}
+
+.card-yomi-tag {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.7); /* 文字を見やすくするための半透明黒 */
+  color: #ffffff !important;      /* 文字は白 */
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+  z-index: 5;                     /* 画像の上、削除ボタンの下 */
+  word-break: break-all;
+  pointer-events: none;           /* クリックの邪魔をしない */
+}
+
+/* 正解・不正解のエフェクト */
+.karutaCard.is-correct {
+  border: 5px solid var(--success) !important;
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.5);
+  transform: scale(1.1) rotate(0deg) !important;
+  z-index: 10;
+}
+
+.karutaCard.is-wrong {
+  border: 5px solid var(--danger) !important;
+  animation: shake 0.4s;
+  opacity: 0.6;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* オーバーレイ（次へ進むボタン） */
+.next-overlay {
+  position: fixed;
+  bottom: 50px;        /* 下から少し浮かせる */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2000;       /* 何よりも上に表示 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: auto;
+  pointer-events: none; /* 背後のカードクリックを邪魔しない（ボタン以外） */
+}
+
+
+/* 「次へ進む」ボタン本体：ひらめきの黄色をベースに */
+.next-btn {
+  pointer-events: auto; /* ボタン自体はクリック可能に */
+  background: var(--accent); /* ロゴの黄色 */
+  color: var(--text);        /* 深緑の文字 */
+  font-size: 1.2rem;
+  font-weight: 900;
+  padding: 16px 48px;
+  border-radius: 50px;
+  border: 4px solid #ffffff; /* 白い縁取りでポップさを強調 */
+  box-shadow: 
+    0 8px 0 #d9a002,          /* ボタンの厚み（濃い黄色） */
+    0 10px 20px rgba(0,0,0,0.2); /* 浮遊感のある影 */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.1s;
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), pulse 1.5s infinite;
+}
+
+/* ホバー・クリック時の動き */
+.next-btn:hover {
+  transform: scale(1.05);
+  background-color: #ffca3a; /* 少し明るい黄色 */
+}
+
+.next-btn:active {
+  transform: translateY(4px); /* 押し込む動き */
+  box-shadow: 
+    0 4px 0 #d9a002, 
+    0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* 登場アニメーション */
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.5) translateY(20px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* 常に少し動かして「ここを押して！」とアピール */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes bounceIn {
+  from { opacity: 0; transform: translateX(-50%) scale(0.5); }
+  to { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
+/* 入力エリア（テキストエリア・入力欄）のベース設定 */
+.textarea, .input {
+  width: 100%;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
   background: #fff;
-  font-size: 14px;
+  font-size: 16px;
   outline: none;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* 他のカードと合わせた動き */
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05); /* 少し凹んだ質感 */
 }
 
-.textarea{ min-height: 70px; resize: vertical; }
-
-.row{
-  display:flex;
-  gap:10px;
-  align-items:center;
-  flex-wrap:wrap;
+/* 1. マウスを乗せた時：ピョコッと浮き上がり、枠線が緑に */
+.textarea:hover, .input:hover {
+  border-color: var(--primary);
+  background-color: #fdfdfd;
+  transform: translateY(-2px); /* 軽く浮き上がる */
+  box-shadow: 0 6px 15px rgba(31, 111, 80, 0.1); /* 浮いた感じの影 */
 }
 
-.btn{
-  border: 1px solid var(--border);
+/* 2. 入力中（クリックした時）：ひらめきの黄色で強調！ */
+.textarea:focus, .input:focus {
+  border-color: var(--accent); /* ロゴの「！」の黄色 */
+  background-color: #fff;
+  transform: translateY(-2px); /* 浮いたまま維持 */
+  box-shadow: 0 0 0 4px rgba(255, 183, 3, 0.2), 0 6px 15px rgba(0, 0, 0, 0.05); /* 黄色の光り（グロー）を纏う */
+}
+
+/* 入力を促すプレースホルダー（薄い文字）の設定 */
+.textarea::placeholder, .input::placeholder {
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+/* フォーカス時にプレースホルダーを消すか、より薄くして入力を促す */
+.textarea:focus::placeholder, .input:focus::placeholder {
+  color: #ccc;
+}
+
+/* ボタン */
+.btn {
+  
+  border: 2px solid var(--border);
   background: #fff;
-  border-radius: 10px;
-  padding: 9px 12px;
+  border-radius: 50px; /* 丸いボタン */
+  padding: 10px 20px;
   cursor: pointer;
   font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 var(--border);
+  margin-bottom: 4px;
+  position: relative;
+  top: 0;
 }
 
-.btnPrimary{
-  background: var(--primary);
+.btn:hover {
+  background-color: #f0f7f2;
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--border);
+}
+
+.btn:active {
+  top: 4px;
+  box-shadow: 0 0px 0 var(--border);
+}
+
+.btnPrimary {
+  background: linear-gradient(135deg, #1f6f50, #39a96b);
   color: var(--primaryText);
+  border-color: #164f39;
+  box-shadow: 0 4px 0 #164f39;
+}
+
+.btnPrimary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #164f39;
+}
+
+.btnPrimary:active {
+  top: 4px;
+  box-shadow: 0 0px 0 #164f39;
+}
+
+/* --- バッジ --- */
+.badge {
+  padding: 6px 16px;
+  background: #fff;
+  border: 2px solid var(--secondary);
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--secondary);
+  box-shadow: 3px 3px 0px rgba(230, 57, 70, 0.1);
+  transition: all 0.2s;
+}
+
+.badge:hover {
+  transform: rotate(-2deg) scale(1.05);
+}
+
+.badge-name {
+  cursor: pointer;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+}
+
+.badge-name:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.05);
+}
+
+.name-input-field {
+  background: white;
+  border: none;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 14px;
+  width: 100px;
+  outline: none;
+  color: #333;
+}
+
+/* 入力・テキストエリア */
+.input, .textarea {
+  width: 100%;
+  border: 2px solid var(--border);
+  border-radius: 15px;
+  padding: 12px 16px;
+  background: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus, .textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(31, 111, 80, 0.1);
+  transform: translateY(-1px);
+}
+
+.section {
+  padding: 24px;
+  margin-top: 20px;
+}
+
+.h2 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.h2::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 18px;
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+/* タイピングカーソル */
+.cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.2em;
+  background: var(--primary);
+  margin-left: 4px;
+  animation: blink 0.8s infinite;
+  vertical-align: middle;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* --- 読み上げON/OFFボタンの専用スタイル --- */
+.btn-voice {
+  background: var(--accent); /* 黄色 */
+  color: var(--text);
+  border-color: var(--accent);
+  box-shadow: 0 4px 0 #d9a002;
+}
+
+/* ONの時は色が反転して目立つように */
+.btn-voice.is-active {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 4px 0 #164f39; /* 深い緑の影 */
+}
+
+.btn-voice:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--border);
+}
+
+/* --- ファイル選択ボタンのカスタム --- */
+.file-upload-wrapper {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+/* 本物のinput[type="file"]は隠す */
+.file-upload-wrapper input[type="file"] {
+  display: none;
+}
+
+/* 見た目用のラベル（ボタン風） */
+.file-upload-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 2px dashed var(--border); /* 点線にして「ここにアップロード」感を出す */
+  padding: 10px 20px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-weight: 700;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+/* 無限スクロール背景コンテナ */
+.hero-header {
+  position: relative;
+  width: 100%;
+  min-height: 160px; /* 通常時（グループページ）の高さ */
+  overflow: hidden;
+  background: #000;
+  border-radius: 0 0 32px 32px;
+  display: flex;
+  align-items: center;
+  transition: min-height 0.5s ease;
+}
+
+/* トップページ時はバナーを大きくする */
+.hero-header.is-top {
+  min-height: 450px; 
+}
+
+/* 流れる画像トラック */
+.scroll-track {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: max-content;
+  z-index: 1;
+  animation: scrollLeft 40s linear infinite;
+}
+
+.scroll-track img {
+  height: 100%;
+  width: 240px; /* 画像の幅 */
+  object-fit: cover;
+  filter: brightness(0.5); /* 文字を読みやすくするために暗くする */
+}
+
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3); /* ビデオを少し暗くして文字を読みやすくする */
+}
+
+.file-upload-label:hover {
+  background: #f0f7f2;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ファイルが選択されている時の強調 */
+.file-selected {
+  border-style: solid;
+  background: #eefaf2;
+  color: var(--primary);
   border-color: var(--primary);
 }
 
-.btn:disabled{
-  opacity: 0.5;
-  cursor: not-allowed;
+/* 印刷ボタン（特別色） */
+.btn-order {
+  background: linear-gradient(135deg, var(--secondary), #f4a261);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 0 #9d1a22; /* 濃い赤の影 */
 }
 
-.badge{
-  display:inline-block;
-  padding: 3px 8px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: 12px;
-  color: var(--muted);
-  background: #fff;
-}
-
-.error{
+.error {
   color: var(--danger);
-  font-size: 13px;
+  background: #fff0f0;
+  border: 1px solid #ffcccc;
+}
+
+@media print {
+  /* 印刷に不要なものをすべて消す */
+  .no-print, header, footer, .hero-banner, .usage-guide, .card.section, .btn, .delete-btn {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 印刷用コンテナの設定 */
+  .container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* カードをA4に3列で並べる */
+  .karutaGrid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important; /* 1行に3枚 */
+    gap: 0 !important; /* 隙間をなくして切りやすくする */
+    margin: 0 !important;
+  }
+
+  /* 個別のカード設定 */
+  .karutaCard {
+    border: 0.5pt solid #ccc !important; /* 薄い切り取り線 */
+    aspect-ratio: 3 / 4 !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    page-break-inside: avoid; /* 途中でページが切れないように */
+  }
+
+  /* 印刷時のみ読み札の文字をはっきり出す */
+  .card-yomi-tag {
+    font-size: 10pt !important;
+    color: black !important;
+    background: white !important;
+    border-top: 0.5pt solid #eee !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    width: 100% !important;
+  }
+}
+
+.scroll-wrapper {
+  display: flex;
+  width: calc(200px * 12); /* カード幅×枚数 */
+  animation: scroll 30s linear infinite;
+}
+
+.scroll-card {
+  width: 200px;
+  height: 300px;
+  flex-shrink: 0;
+  padding: 5px;
+}
+
+.scroll-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  opacity: 0.6;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-200px * 6)); } /* 半分まで行ったらループ */
+}
+
+/* --- トップページ用：全画面風ビデオバナー --- */
+.full-video-banner {
+  position: relative;
+  width: 100%;
+  height: 450px; /* 高さを維持 */
+  overflow: hidden;
+  background: #000;
+  border-radius: 0 0 40px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 流れる画像トラック（個別ページの仕組みを流用） */
+.scroll-track {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: max-content;
+  z-index: 1;
+  /* 40秒かけて左へ流れる。画像の枚数に合わせて秒数を調整してください */
+  animation: scrollLeft 60s linear infinite; 
+}
+
+.scroll-track img {
+  height: 100%;    /* バナーの高さ（450px）に合わせる */
+  width: 350px;    /* 画像の幅を固定（お好みで調整） */
+  object-fit: cover;
+}
+
+/* 文字を読みやすくするための半透明の層 */
+.banner-dark-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* 40%の暗さ。もっと暗くしたければ0.6などに */
+  z-index: 2;
+}
+
+/* 前面の文字コンテンツ */
+.banner-overlay {
+  position: relative;
+  z-index: 3; /* オーバーレイより上に */
+  color: white;
+  text-align: center;
+  padding: 0 20px;
+}
+
+/* 流れるアニメーション（共通利用可能） */
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); } /* 画像配列を2倍にしているので、-50%でループします */
+}
+
+/* --- 個別ページ用：スリムなヘッダー --- */
+.slim-header {
+  padding: 16px 20px;
+  background: var(--bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* --- 個別ページ用：流れる画像の「帯（ベルト）」 --- */
+.scrolling-belt {
+  width: 100%;
+  height: 120px; /* 帯の高さ */
+  overflow: hidden;
+  background: #fff;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.belt-track {
+  display: flex;
+  width: max-content;
+  animation: scrollBelt 30s linear infinite;
+}
+
+.belt-track img {
+  height: 100px; /* 帯の中の画像サイズ */
+  width: auto;
+  margin: 0 5px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  object-fit: cover;
+}
+
+@keyframes scrollBelt {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.banner-movie-container {
+  height: 400px; /* バナーの高さを少しアップ */
+  overflow: hidden;
+  position: relative;
+  background: #000;
+  border-radius: 24px;
+  margin-bottom: 30px;
+}
+
+.banner-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  opacity: 0.6; /* 動画を少し暗くして文字を見やすく */
+  z-index: 1;
+}
+
+.banner-overlay {
+  position: relative;
+  z-index: 2; /* 動画より上に表示 */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+/* 使い方ガイドのコンテナ */
+.usage-guide-container {
+  margin-top: 60px;
+  padding-bottom: 40px;
+}
+
+.usage-guide-title {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #444;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+/* グリッドレイアウト：スマホで1列、PCで4列 */
+.usage-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+  padding: 0 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* 各ステップのカード */
+.usage-step-card {
+  background: #fff;
+  padding: 40px 20px 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  position: relative;
+  border: 1px solid #f0f0f0;
+  transition: transform 0.3s ease;
+}
+
+.usage-step-card:hover {
+  transform: translateY(-5px);
+}
+
+/* 丸い数字バッジ */
+.usage-step-number {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ff4d4f; /* サイトのメインカラーに合わせて調整してください */
+  color: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 16px;
+  box-shadow: 0 4px 10px rgba(255, 77, 79, 0.3);
+}
+
+/* アイコン（絵文字） */
+.usage-step-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  display: block;
+}
+
+/* 見出し */
+.usage-step-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+/* 説明文 */
+.usage-step-text {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* レイアウトのベース */
+.page-layout {
+  display: flex;
+  flex-direction: column; /* スマホでは縦並び */
+  align-items: center;    /* 中央寄せ */
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;         /* 外側の余白を均等にして中央へ */
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+/* PC（大画面）の設定 */
+@media (min-width: 1024px) {
+  .page-layout {
+    flex-direction: row;     /* 横並び */
+    justify-content: center; /* コンテンツとサイドバーのセットを中央に */
+    align-items: flex-start;
+    gap: 40px;               /* メインと広告の間の隙間 */
+  }
+
+  .main-content {
+    flex: 0 1 800px;        /* メインの幅を最大800pxに制限（ここが重要！） */
+    width: 100%;
+    min-width: 0;           /* 崩れ防止 */
+  }
+
+  .sidebar {
+    flex: 0 0 300px;        /* 広告枠は300px固定 */
+    width: 300px;
+  }
+}
+
+/* 広告枠をスッキリさせる */
+.ad-container {
+  width: 300px;
+  margin: 0 auto 20px;
+  background: #f4f4f4;
+  text-align: center;
+}
+
+/* 広告枠のプレースホルダー（見た目） */
+.ad-unit {
+  background: #f9f9f9;
+  border: 1px dashed #ccc;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  color: #999;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.ad-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: block;
+}
+
+/* 流れる帯のコンテナ */
+.scrolling-belt-container {
+  position: relative;
+  width: 100%;
+  height: 250px; /* 高さは好みで調整（例：トップ300px、対戦画面200pxなど） */
+  overflow: hidden;
+  background-color: #f0f0f0;
+}
+
+/* 画像が動くトラック */
+.belt-track {
+  display: flex;
+  width: calc(250px * 20); /* 画像の数に合わせて調整 */
+  animation: scroll 40s linear infinite;
+}
+
+.belt-track img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+}
+
+/* 画像の上に被せる薄暗いレイヤー（文字を読みやすくするため） */
+.belt-overlay-dimmer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* 0.4は暗さ。数字を上げると暗くなります */
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 文字を配置するグリッドコンテナ（ここが重要！） */
+.belt-text-container {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 800px) 300px; /* 下のレイアウトと完全一致させる */
+  gap: 40px;
+  color: white;
+}
+
+.belt-text-area {
+  grid-column: 1 / 2; /* 左側の800pxエリアの中だけで中央寄せにする */
+  text-align: center;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-250px * 10)); } /* 画像の半分まで流れたらループ */
+}
+
+.scrolling-belt-container {
+  position: relative;
+  width: 100%;
+  height: 400px; /* 巨大サイズに統一 */
+  overflow: hidden;
+}
+
+.belt-track img {
+  width: 400px; /* 高さと同じにする */
+  height: 400px;
+  object-fit: cover;
+}
+
+/* 帯の右上に名前と音声ボタンを浮かせるスタイル */
+.header-controls-overlay {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  display: flex;
+  gap: 10px;
+}
+
+.order-form .input, .order-form .textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.order-form h3 {
+  font-size: 18px;
+  margin-top: 20px;
+  color: #333;
 }

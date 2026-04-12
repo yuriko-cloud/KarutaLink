@@ -71,15 +71,14 @@ a {
 .container {
   max-width: 900px;
   margin: 0 auto;
-  padding: 24px 16px 80px;
+  padding: 20px 12px 100px;
 }
 
 /* タイトル周り */
 .appTitle {
   font-family: 'M PLUS Rounded 1c', sans-serif; /* 丸文字フォント */
-  font-size: 1.8rem;
+  font-size: 1.5rem;
   font-weight: 800;
-  text-decoration: none;
   display: flex;
   align-items: center;
   gap: 2px;
@@ -130,6 +129,25 @@ a {
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     gap: 16px;
   }
+}
+
+@media (min-width: 768px) {
+  .scrolling-belt-container { height: 400px; }
+}
+
+.belt-track {
+  display: flex;
+  width: max-content;
+  animation: scroll 40s linear infinite;
+}
+
+.belt-track img {
+  width: auto;
+  height: 220px;
+}
+
+@media (min-width: 768px) {
+  .belt-track img { height: 400px; width: 400px; }
 }
 
 /* かるたの札 */
@@ -209,7 +227,7 @@ a {
 /* オーバーレイ（次へ進むボタン） */
 .next-overlay {
   position: fixed;
-  bottom: 50px;        /* 下から少し浮かせる */
+  bottom: 30px;        /* 下から少し浮かせる */
   left: 50%;
   transform: translateX(-50%);
   z-index: 2000;       /* 何よりも上に表示 */
@@ -761,7 +779,7 @@ a {
 .belt-track {
   display: flex;
   width: max-content;
-  animation: scrollBelt 30s linear infinite;
+  animation: scrollBelt 40s linear infinite;
 }
 
 .belt-track img {
@@ -1051,4 +1069,15 @@ a {
   font-size: 18px;
   margin-top: 20px;
   color: #333;
+}
+
+/* 入力・フォーム周り（ズーム防止） */
+.input, .textarea, .order-form .input, .order-form .textarea {
+  width: 100%;
+  border: 2px solid var(--border);
+  border-radius: 15px;
+  padding: 12px;
+  background: #fff;
+  font-size: 16px; /* iOSの自動ズーム防止 */
+  outline: none;
 }

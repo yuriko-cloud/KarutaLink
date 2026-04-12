@@ -10,6 +10,7 @@
   --button-secondary-border: #ebebeb;
 
   display: flex;
+  flex-direction: column;
   min-height: 100vh;
   align-items: center;
   justify-content: center;
@@ -38,8 +39,8 @@
 }
 
 .intro h1 {
-  max-width: 320px;
-  font-size: 40px;
+  max-width: 100%;
+  font-size: 2rem;
   font-weight: 600;
   line-height: 48px;
   letter-spacing: -2.4px;
@@ -62,10 +63,10 @@
 
 .ctas {
   display: flex;
-  flex-direction: row;
+  flex-direction: colum;
   width: 100%;
   max-width: 440px;
-  gap: 16px;
+  gap: 12px;
   font-size: 14px;
 }
 
@@ -103,6 +104,17 @@ a.secondary {
   a.secondary:hover {
     background: var(--button-secondary-hover);
     border-color: transparent;
+  }
+}
+
+/* 600px以上（PCなど）のときだけ横並びにする */
+@media (min-width: 600px) {
+  .ctas {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+  .ctas a {
+    width: fit-content;
   }
 }
 

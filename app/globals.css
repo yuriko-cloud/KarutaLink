@@ -904,28 +904,70 @@ a {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;         /* 外側の余白を均等にして中央へ */
-  padding: 0 20px;
+  padding: 0 15px;
   box-sizing: border-box;
 }
 
-/* PC（大画面）の設定 */
+/* --- PC・タブレット向け（画面幅 1024px 以上） --- */
 @media (min-width: 1024px) {
   .page-layout {
-    flex-direction: row;     /* 横並び */
-    justify-content: center; /* コンテンツとサイドバーのセットを中央に */
+    flex-direction: row; /* 横並びに戻す */
+    justify-content: center;
     align-items: flex-start;
-    gap: 40px;               /* メインと広告の間の隙間 */
+    gap: 40px;
+    margin-top: 40px;
   }
 
   .main-content {
-    flex: 0 1 800px;        /* メインの幅を最大800pxに制限（ここが重要！） */
-    width: 100%;
-    min-width: 0;           /* 崩れ防止 */
+    flex: 0 1 800px;
+    min-width: 0;
   }
 
   .sidebar {
-    flex: 0 0 300px;        /* 広告枠は300px固定 */
-    width: 300px;
+    flex: 0 0 300px;
+  }
+}
+
+/* --- スマホ向け（画面幅 768px 以下）の調整 --- */
+@media (max-width: 768px) {
+  /* ヘッダーの巨大な帯の高さを少し抑える */
+  .scrolling-belt-container {
+    height: 250px !important;
+  }
+  .belt-track img {
+    height: 250px !important;
+    width: 250px !important;
+  }
+
+    /* タイトル文字を小さくして、はみ出しを防ぐ */
+  .belt-text-area h1 {
+    font-size: 1.6rem !important; /* スマホで見やすいサイズ */
+  }
+  .belt-text-area p {
+    font-size: 0.9rem !important;
+    margin-top: 15px !important;
+  }
+
+  /* かるたカードのグリッド調整：スマホでは2列にする */
+  .karutaGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr) !important; 
+    gap: 10px !important;
+  }
+
+  /* 入力フォームやボタンの幅 */
+  .btnPrimary, .input, .textarea {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  /* サイドバー（広告）をメインの下に配置し、少し余白を作る */
+  .sidebar {
+    margin-top: 30px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 }
 
